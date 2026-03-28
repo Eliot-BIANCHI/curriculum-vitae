@@ -1,0 +1,105 @@
+:root {
+    /* ==== Typography ==== */
+    --font-xs: 0.75rem;
+    --font-sm: 1rem;
+    --font-base: 1.25rem;
+    --font-md: 1.55rem;
+    --font-lg: 2rem;
+    --font-xl: 2.5rem;
+    --font-xxl: 3rem;
+
+    /* ==== Animation ==== */
+    --transition-duration: 300ms;
+    --transition-timing-function: cubic-bezier(0.66, -0.2, 0.27, 1.15);
+    --transition: var(--transition-duration) var(--transition-timing-function);
+
+    /* ==== Layout & Spacing ==== */
+    --gap-xs: 2px;
+    --gap-sm: 5px;
+    --gap-base: 10px;
+    --gap-md: 15px;
+    --gap-lg: 20px;
+    --gap-xl: 30px;
+    --gap-xxl: 100px;
+
+    --radius-sm: 2px;
+    --radius-md: 5px;
+    --radius-lg: 10px;
+
+    --offset-sm: 2px;
+    --offset-md: 4px;
+    --offset-lg: 6px;
+
+    /* ==== Light / Dark themes ==== */
+    --bg-primary-light: hsl(240, 20%, 98%);
+    --bg-primary-dark: hsl(0, 0%, 7%);
+    --bg-secondary-light: #ededed;
+    --bg-secondary-dark: #343434;
+    --bg-tertiary-light: #dedede;
+    --bg-tertiary-dark: #454545;
+
+    --text-light: hsl(220 15% 15%);
+    --text-dark: hsl(220 15% 88%);
+
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-dark: rgba(0, 0, 0, 0.06);
+
+    --shadow-strong-light: rgba(255, 255, 255, 0.05);
+    --shadow-strong-dark: rgba(255, 255, 255, 0.08);
+
+    /* ==== Icons / special ==== */
+    --sun: #de3f52;
+    --moon: #5b4acb;
+
+    color-scheme: light dark;
+
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+}
+
+/* ==== Derived Light/Dark variables ==== */
+:root {
+    --bg-primary: light-dark(var(--bg-primary-light), var(--bg-primary-dark));
+    --bg-secondary: light-dark(
+        var(--bg-secondary-light),
+        var(--bg-secondary-dark)
+    );
+    --bg-tertiary: light-dark(
+        var(--bg-tertiary-light),
+        var(--bg-tertiary-dark)
+    );
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --text-faded: light-dark(
+        color-mix(in srgb, var(--text) var(--base-opacity), transparent),
+        color-mix(in srgb, var(--text) var(--base-opacity), transparent)
+    );
+    --shadow: light-dark(var(--shadow-light), var(--shadow-dark));
+    --shadow-strong: light-dark(
+        var(--shadow-strong-light),
+        var(--shadow-strong-dark)
+    );
+    --button: light-dark(#dedede, #454545);
+    --button-strong: light-dark(#cdcdcd, #666);
+}
+
+/* ==== Theme Overrides ==== */
+html[data-theme="light"] {
+    color-scheme: light !important;
+}
+html[data-theme="dark"] {
+    color-scheme: dark !important;
+}
+
+/* ==== Body ==== */
+body {
+    margin: 0;
+    background-color: var(--bg-secondary);
+    overflow-y: scroll;
+    transition: background-color var(--transition);
+}
