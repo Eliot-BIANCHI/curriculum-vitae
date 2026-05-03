@@ -1,4 +1,18 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+@page {
+    size: A4;
+    margin: 0;
+}
+
 :root {
+    --content-width: 70%;
+    --sidebar-width: calc(100% - var(--content-width));
+
     /* ==== Typography ==== */
     --font-xs: 0.75rem;
     --font-sm: 1rem;
@@ -25,6 +39,7 @@
     --radius-sm: 2px;
     --radius-md: 5px;
     --radius-lg: 10px;
+    --radius-round: 99px;
 
     --offset-sm: 2px;
     --offset-md: 4px;
@@ -48,6 +63,14 @@
     --shadow-strong-dark: rgba(255, 255, 255, 0.08);
 
     /* ==== Icons / special ==== */
+    --app-color: #aa00d4;
+
+    --green-1: #00fa9a;
+    --green-2: hsl(120, 45%, 52%);
+
+    --red-1: #ff0800;
+    --red-2: #e0115f;
+
     --sun: #de3f52;
     --moon: #5b4acb;
 
@@ -98,8 +121,51 @@ html[data-theme="dark"] {
 
 /* ==== Body ==== */
 body {
+    display: flex;
+    justify-content: center;
     margin: 0;
     background-color: var(--bg-secondary);
     overflow-y: scroll;
     transition: background-color var(--transition);
+}
+
+/* ==== App ==== */
+#app {
+    background-color: var(--bg-primary);
+    border-radius: var(--offset-md);
+    display: flex;
+    height: calc(11.68in - 20px);
+    padding-block: 10px;
+    margin: 10px;
+    width: calc(8.25in - 20px);
+}
+
+/* ==== Editable ==== */
+[contenteditable="true"] {
+    border-radius: var(--radius-sm);
+    outline: 2px solid transparent;
+    outline-offset: var(--offset-sm);
+
+    &:focus {
+        outline-color: hsl(120, 45%, 52%);
+    }
+}
+
+/* ==== Items ==== */
+.item-title {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-base);
+    font-weight: 600;
+    margin-block: 0;
+    position: relative;
+    text-align: center;
+
+    &::before,
+    &::after {
+        background-color: var(--text);
+        content: "";
+        flex-grow: 1;
+        height: 1px;
+    }
 }

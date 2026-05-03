@@ -1,0 +1,41 @@
+{
+  "SIDEBAR": {
+    "HEADER": {
+      "IS_VISIBLE": "header:is-visible",
+      "PROFILE_PICTURE": "header:profile-picture",
+      "FULL_NAME": "header:full-name",
+      "AGE": "header:age"
+    },
+    "ITEMS": {
+      "INFORMATION": {
+        "IS_VISIBLE": "information:is-visible",
+        "TITLE": "information:title",
+        "EMAIL": "information:email",
+        "PHONE": "information:phone",
+        "CITY": "information:city"
+      },
+      "SKILLS": {
+        "IS_VISIBLE": "skills:is-visible",
+        "TITLE": "skills:title",
+        "CURRENT_GROUP_ID": "skills:current-group-id",
+        "GROUPS": "skills:groups"
+      },
+      "LANGUAGES": {
+        "IS_VISIBLE": "languages:is-visible",
+        "TITLE": "languages:title",
+        "CURRENT_LANGUAGE_ID": "languages:current-language-id",
+        "LANGUAGES": "languages:languages"
+      },
+      "LICENSES": {
+        "IS_VISIBLE": "licenses:is-visible",
+        "TITLE": "licenses:title",
+        "MOPED": "licenses:moped",
+        "CAR": "licenses:car",
+        "MOTORCYCLE": "licenses:motorcycle",
+        "HEAVY_TRUCK": "licenses:heavy-truck",
+        "PASSENGER_TRANSPORT": "licenses:passenger-transport",
+        "TRAILER": "licenses:trailer"
+      }
+    }
+  }
+}
