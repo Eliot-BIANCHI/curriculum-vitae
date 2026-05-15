@@ -1,5 +1,7 @@
 <script lang="ts">
     import Licenses from "./licenses.svelte";
+    import Textarea from "../../../components/textarea/Textarea.svelte";
+    import SidebarItem from "../../../components/input/SidebarItem.svelte";
 
     interface Props {
         licenses: Licenses;
@@ -9,62 +11,66 @@
 </script>
 
 <article class="licenses-container">
-    <h4
-        class="item-title"
-        contenteditable="true"
-        bind:textContent={licenses.title}
+    <SidebarItem
+        id="licenses-title"
+        bind:value={licenses.title}
         onblur={() => licenses.saveTitleToStorage()}
-    >
-        {licenses.title}
-    </h4>
+    />
+
     <ul class="licenses">
         {#if licenses.moped.active}
-            <li
-                class="license license-moped"
-                contenteditable="true"
-                bind:textContent={licenses.moped.value}
-                onblur={() => licenses.updateMopedLicense()}
-            ></li>
+            <li class="license">
+                <Textarea
+                    id="license-moped"
+                    bind:value={licenses.moped.value}
+                    onblur={() => licenses.updateMopedLicense()}
+                />
+            </li>
         {/if}
         {#if licenses.motorcycle.active}
-            <li
-                class="license license-motorcycle"
-                contenteditable="true"
-                bind:textContent={licenses.motorcycle.value}
-                onblur={() => licenses.updateMotorcycleLicense()}
-            ></li>
+            <li class="license">
+                <Textarea
+                    id="license-motorcycle"
+                    bind:value={licenses.motorcycle.value}
+                    onblur={() => licenses.updateMotorcycleLicense()}
+                />
+            </li>
         {/if}
         {#if licenses.car.active}
-            <li
-                class="license license-car"
-                contenteditable="true"
-                bind:textContent={licenses.car.value}
-                onblur={() => licenses.updateCarLicense()}
-            ></li>
+            <li class="license">
+                <Textarea
+                    id="license-car"
+                    bind:value={licenses.car.value}
+                    onblur={() => licenses.updateCarLicense()}
+                />
+            </li>
         {/if}
         {#if licenses.heavyTruck.active}
-            <li
-                class="license license-heavy-truck"
-                contenteditable="true"
-                bind:textContent={licenses.heavyTruck.value}
-                onblur={() => licenses.updateHeavyTruckLicense()}
-            ></li>
+            <li class="license">
+                <Textarea
+                    id="license-heavy-truck"
+                    bind:value={licenses.heavyTruck.value}
+                    onblur={() => licenses.updateHeavyTruckLicense()}
+                />
+            </li>
         {/if}
         {#if licenses.passengerTransport.active}
-            <li
-                class="license license-passenger-transport"
-                contenteditable="true"
-                bind:textContent={licenses.passengerTransport.value}
-                onblur={() => licenses.updatePassengerTransportLicense()}
-            ></li>
+            <li class="license">
+                <Textarea
+                    id="license-passenger-transport"
+                    bind:value={licenses.passengerTransport.value}
+                    onblur={() => licenses.updatePassengerTransportLicense()}
+                />
+            </li>
         {/if}
         {#if licenses.trailer.active}
-            <li
-                class="license license-trailer"
-                contenteditable="true"
-                bind:textContent={licenses.trailer.value}
-                onblur={() => licenses.updateTrailerLicense()}
-            ></li>
+            <li class="license">
+                <Textarea
+                    id="license-trailer"
+                    bind:value={licenses.trailer.value}
+                    onblur={() => licenses.updateTrailerLicense()}
+                />
+            </li>
         {/if}
     </ul>
 </article>

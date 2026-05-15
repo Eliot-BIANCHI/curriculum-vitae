@@ -10,17 +10,16 @@
 }
 
 :root {
-    --content-width: 70%;
-    --sidebar-width: calc(100% - var(--content-width));
+    --sidebar-width: 30%;
+    --content-width: calc(100% - var(--sidebar-width));
 
     /* ==== Typography ==== */
-    --font-xs: 0.75rem;
-    --font-sm: 1rem;
-    --font-base: 1.25rem;
-    --font-md: 1.55rem;
-    --font-lg: 2rem;
-    --font-xl: 2.5rem;
-    --font-xxl: 3rem;
+    --font-xs: 10pt;
+    --font-sm: 11pt;
+    --font-md: 12pt;
+    --font-lg: 15pt;
+    --font-xl: 21pt;
+    --font-xxl: 25pt;
 
     /* ==== Animation ==== */
     --transition-duration: 300ms;
@@ -56,14 +55,8 @@
     --text-light: hsl(220 15% 15%);
     --text-dark: hsl(220 15% 88%);
 
-    --shadow-light: rgba(0, 0, 0, 0.1);
-    --shadow-dark: rgba(0, 0, 0, 0.06);
-
-    --shadow-strong-light: rgba(255, 255, 255, 0.05);
-    --shadow-strong-dark: rgba(255, 255, 255, 0.08);
-
     /* ==== Icons / special ==== */
-    --app-color: #aa00d4;
+    --app-color: var(--text);
 
     --green-1: #00fa9a;
     --green-2: hsl(120, 45%, 52%);
@@ -71,19 +64,11 @@
     --red-1: #ff0800;
     --red-2: #e0115f;
 
-    --sun: #de3f52;
-    --moon: #5b4acb;
+    --opacity: 0.5;
 
     color-scheme: light dark;
 
-    font-family:
-        system-ui,
-        -apple-system,
-        "Segoe UI",
-        Roboto,
-        "Helvetica Neue",
-        Arial,
-        sans-serif;
+    font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
 }
 
 /* ==== Derived Light/Dark variables ==== */
@@ -98,15 +83,6 @@
         var(--bg-tertiary-dark)
     );
     --text: light-dark(var(--text-light), var(--text-dark));
-    --text-faded: light-dark(
-        color-mix(in srgb, var(--text) var(--base-opacity), transparent),
-        color-mix(in srgb, var(--text) var(--base-opacity), transparent)
-    );
-    --shadow: light-dark(var(--shadow-light), var(--shadow-dark));
-    --shadow-strong: light-dark(
-        var(--shadow-strong-light),
-        var(--shadow-strong-dark)
-    );
     --button: light-dark(#dedede, #454545);
     --button-strong: light-dark(#cdcdcd, #666);
 }
@@ -137,35 +113,10 @@ body {
     height: calc(11.68in - 20px);
     padding-block: 10px;
     margin: 10px;
+    transition: background-color var(--transition);
     width: calc(8.25in - 20px);
-}
 
-/* ==== Editable ==== */
-[contenteditable="true"] {
-    border-radius: var(--radius-sm);
-    outline: 2px solid transparent;
-    outline-offset: var(--offset-sm);
-
-    &:focus {
-        outline-color: hsl(120, 45%, 52%);
-    }
-}
-
-/* ==== Items ==== */
-.item-title {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-base);
-    font-weight: 600;
-    margin-block: 0;
-    position: relative;
-    text-align: center;
-
-    &::before,
-    &::after {
-        background-color: var(--text);
-        content: "";
-        flex-grow: 1;
-        height: 1px;
-    }
+    /*width: 210mm;
+    min-height: 297mm;*/
+    /*padding-block: 10mm;*/
 }

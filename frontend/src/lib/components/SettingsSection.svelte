@@ -1,8 +1,6 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-
-    import eyeClosed from "../../assets/icons/eye-closed.svg";
-    import eyeOpened from "../../assets/icons/eye-opened.svg";
+    import Icon from "./Icon.svelte";
 
     interface Props {
         children?: Snippet;
@@ -19,7 +17,7 @@
         {title}
         <div>
             <button class="toggle-visibility" {onclick}>
-                <img src={isVisible ? eyeOpened : eyeClosed} alt="eye" />
+                <Icon name={isVisible ? "eyeOpened" : "eyeClosed"} />
             </button>
         </div>
     </h3>
@@ -36,10 +34,13 @@
         gap: var(--gap-base);
 
         & > .title {
+            color: var(--text);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            font-size: var(--font-md);
             margin-block: 0;
+            transition: color var(--transition);
 
             & .toggle-visibility {
                 background-color: var(--bg-primary);
@@ -58,7 +59,7 @@
                 }
 
                 &:focus-visible {
-                    outline-color: var(--app-color);
+                    outline-color: var(--text);
                     z-index: 1;
                 }
             }

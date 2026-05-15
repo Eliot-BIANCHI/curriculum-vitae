@@ -1,16 +1,16 @@
 <script lang="ts">
     import SettingsSection from "../../../components/SettingsSection.svelte";
-    import Skills from "../skills/skills.svelte";
+    import Knowledge from "../knowledge/knowledge.svelte";
 
     interface Props {
-        skills: Skills;
+        knowledge: Knowledge;
     }
 
-    let { skills }: Props = $props();
+    let { knowledge }: Props = $props();
 </script>
 
 <SettingsSection
     title="Compétences"
-    isVisible={skills.isVisible}
-    onclick={() => skills.updateIsVisible()}
+    isVisible={knowledge.isVisible}
+    onclick={() => knowledge.updateIsVisible()}
 ></SettingsSection>

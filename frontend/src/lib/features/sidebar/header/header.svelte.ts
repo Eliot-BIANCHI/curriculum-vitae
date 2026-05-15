@@ -1,5 +1,5 @@
 import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import type { Field } from "../tools";
+import Field, { type FieldConstructor } from "../../field.svelte";
 
 interface ProfilePicture {
   radius: number;
@@ -13,12 +13,12 @@ const DEFAULT_PROFILE_PICTURE: ProfilePicture = {
   active: true,
 };
 
-const DEFAULT_FULL_NAME: Field = {
+const DEFAULT_FULL_NAME: FieldConstructor = {
   value: "Jeanne DUPOND",
   active: true,
 };
 
-const DEFAULT_AGE: Field = {
+const DEFAULT_AGE: FieldConstructor = {
   value: "22 ans",
   active: false,
 };
@@ -41,19 +41,21 @@ const fullNameStorage = localStorage.getItem(
 );
 
 const fullName = fullNameStorage
-  ? (JSON.parse(fullNameStorage) as Field)
+  ? (JSON.parse(fullNameStorage) as FieldConstructor)
   : DEFAULT_FULL_NAME;
 
 const ageStorage = localStorage.getItem(LOCAL_STORAGE.SIDEBAR.HEADER.AGE);
 
-const age = ageStorage ? (JSON.parse(ageStorage) as Field) : DEFAULT_AGE;
+const age = ageStorage
+  ? (JSON.parse(ageStorage) as FieldConstructor)
+  : DEFAULT_AGE;
 
 export default class Header {
   isVisible: boolean = $state(isVisible);
 
   profilePicture: ProfilePicture = $state(profilePicture);
-  fullName: Field = $state(fullName);
-  age: Field = $state(age);
+  fullName: Field = $state(new Field(fullName));
+  age: Field = $state(new Field(age));
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;

@@ -1,9 +1,9 @@
-import type Skill from "./skill.svelte";
+import Skill, { type SkillConstructor } from "./skill.svelte";
 
-interface Constructor {
+export interface GroupConstructor {
   id: number;
   title: string;
-  skills: Skill[];
+  skills: SkillConstructor[];
   currentSkillId: number;
 }
 
@@ -13,10 +13,10 @@ export default class Group {
   skills: Skill[] = $state([]);
   currentSkillId: number = $state(-1);
 
-  constructor({ id, title, skills, currentSkillId }: Constructor) {
+  constructor({ id, title, skills, currentSkillId }: GroupConstructor) {
     this.id = id;
     this.title = title;
-    this.skills = skills;
+    this.skills = skills.map((skill) => new Skill(skill));
     this.currentSkillId = currentSkillId;
   }
 

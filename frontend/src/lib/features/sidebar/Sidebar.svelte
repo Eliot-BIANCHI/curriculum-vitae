@@ -3,19 +3,23 @@
     import Information from "./information/Information.svelte";
     import Languages from "./languages/Languages.svelte";
     import Licenses from "./licenses/Licenses.svelte";
+    import Knowledge from "./knowledge/Knowledge.svelte";
     import Settings from "./settings/Settings.svelte";
-    import Skills from "./skills/Skills.svelte";
-    import type { Sidebar } from "./tools";
+    import type { Sidebar } from "../utils";
+    import type AppBoard from "../app/appBoard.svelte";
 
     interface Props {
         sidebar: Sidebar;
+        appBoard: AppBoard;
     }
 
-    let { sidebar }: Props = $props();
+    let { sidebar, appBoard }: Props = $props();
 </script>
 
 <aside class="sidebar">
-    <Settings {sidebar} />
+    {#if appBoard.showSettings}
+        <Settings {sidebar} />
+    {/if}
 
     {#if sidebar.header.isVisible}
         <Header header={sidebar.header} />
@@ -26,8 +30,8 @@
             <Information information={sidebar.information} />
         {/if}
 
-        {#if sidebar.skills.isVisible}
-            <Skills skills={sidebar.skills} />
+        {#if sidebar.knowledge.isVisible}
+            <Knowledge knowledge={sidebar.knowledge} />
         {/if}
 
         {#if sidebar.languages.isVisible}

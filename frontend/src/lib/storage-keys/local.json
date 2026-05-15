@@ -1,4 +1,10 @@
 {
+  "APP_BOARD": {
+    "DARK_THEME": "app:dark-theme",
+    "SIDEBAR_WIDTH": "app:sidebar-width",
+    "COLOR": "app:color",
+    "SHOW_SETTINGS": "app:show-settings"
+  },
   "SIDEBAR": {
     "HEADER": {
       "IS_VISIBLE": "header:is-visible",
@@ -36,6 +42,28 @@
         "PASSENGER_TRANSPORT": "licenses:passenger-transport",
         "TRAILER": "licenses:trailer"
       }
+    }
+  },
+  "CONTENT": {
+    "HEADING": {
+      "IS_VISIBLE": "heading:is-visible",
+      "TITLE": "heading:title",
+      "IS_SUB_TITLE_VISIBLE": "heading:is-sub-title-visible",
+      "SUB_TITLE": "heading:sub-title"
+    },
+    "SCHOOLING": {
+      "IS_VISIBLE": "schooling:is-visible",
+      "TITLE": "schooling:title",
+      "CURRENT_TRAINING_ID": "schooling:current-training-id",
+      "TRAININGS": "schooling:trainings",
+      "ARE_PERIODS_ABOVE_TRAININGS": "schooling:are-periods-above-trainings"
+    },
+    "CAREER": {
+      "IS_VISIBLE": "career:is-visible",
+      "TITLE": "career:title",
+      "CURRENT_EXPERIENCE_ID": "career:current-experience-id",
+      "EXPERIENCES": "career:experiences",
+      "ARE_PERIODS_ABOVE_EXPERIENCES": "schooling:are-periods-above-experiences"
     }
   }
 }

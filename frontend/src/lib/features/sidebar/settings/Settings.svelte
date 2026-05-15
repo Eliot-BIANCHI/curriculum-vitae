@@ -4,7 +4,7 @@
     import SkillsSettings from "./SkillsSettings.svelte";
     import LanguagesSettings from "./LanguagesSettings.svelte";
     import LicensesSettings from "./LicensesSettings.svelte";
-    import type { Sidebar } from "../tools";
+    import type { Sidebar } from "../../utils";
 
     interface Props {
         sidebar: Sidebar;
@@ -18,7 +18,7 @@
 
     <InformationSettings information={sidebar.information} />
 
-    <SkillsSettings skills={sidebar.skills} />
+    <SkillsSettings knowledge={sidebar.knowledge} />
 
     <LanguagesSettings languages={sidebar.languages} />
 
@@ -35,7 +35,8 @@
         padding: 15px;
         position: fixed;
         top: 10px;
-        translate: -200%;
+        left: 300px;
+        transition: background-color var(--transition);
     }
 
     @media print {

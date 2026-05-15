@@ -1,32 +1,32 @@
 import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import type { Field } from "../tools";
+import Field, { type FieldConstructor } from "../../field.svelte";
 
-const DEFAULT_MOPED: Field = {
+const DEFAULT_MOPED: FieldConstructor = {
   value: "Permis cyclomoteur - AM",
   active: false,
 };
 
-const DEFAULT_MOTORCYCLE: Field = {
+const DEFAULT_MOTORCYCLE: FieldConstructor = {
   value: "Permis moto - A",
   active: false,
 };
 
-const DEFAULT_CAR: Field = {
+const DEFAULT_CAR: FieldConstructor = {
   value: "Permis auto - B",
   active: true,
 };
 
-const DEFAULT_HEAVY_TRUCK: Field = {
+const DEFAULT_HEAVY_TRUCK: FieldConstructor = {
   value: "Permis poids lourds - C",
   active: false,
 };
 
-const DEFAULT_PASSENGER_TRANSPORT: Field = {
+const DEFAULT_PASSENGER_TRANSPORT: FieldConstructor = {
   value: "Permis transport de personnes - D",
   active: false,
 };
 
-const DEFAULT_TRAILER: Field = {
+const DEFAULT_TRAILER: FieldConstructor = {
   value: "Permis remorque - E",
   active: false,
 };
@@ -45,7 +45,7 @@ const mopedStorage = localStorage.getItem(
 );
 
 const moped = mopedStorage
-  ? (JSON.parse(mopedStorage) as Field)
+  ? (JSON.parse(mopedStorage) as FieldConstructor)
   : DEFAULT_MOPED;
 
 const motorcycleStorage = localStorage.getItem(
@@ -53,21 +53,23 @@ const motorcycleStorage = localStorage.getItem(
 );
 
 const motorcycle = motorcycleStorage
-  ? (JSON.parse(motorcycleStorage) as Field)
+  ? (JSON.parse(motorcycleStorage) as FieldConstructor)
   : DEFAULT_MOTORCYCLE;
 
 const carStorage = localStorage.getItem(
   LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.CAR,
 );
 
-const car = carStorage ? (JSON.parse(carStorage) as Field) : DEFAULT_CAR;
+const car = carStorage
+  ? (JSON.parse(carStorage) as FieldConstructor)
+  : DEFAULT_CAR;
 
 const heavyTruckStorage = localStorage.getItem(
   LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.HEAVY_TRUCK,
 );
 
 const heavyTruck = heavyTruckStorage
-  ? (JSON.parse(heavyTruckStorage) as Field)
+  ? (JSON.parse(heavyTruckStorage) as FieldConstructor)
   : DEFAULT_HEAVY_TRUCK;
 
 const passengerTransportStorage = localStorage.getItem(
@@ -75,7 +77,7 @@ const passengerTransportStorage = localStorage.getItem(
 );
 
 const passengerTransport = passengerTransportStorage
-  ? (JSON.parse(passengerTransportStorage) as Field)
+  ? (JSON.parse(passengerTransportStorage) as FieldConstructor)
   : DEFAULT_PASSENGER_TRANSPORT;
 
 const trailerStorage = localStorage.getItem(
@@ -83,19 +85,19 @@ const trailerStorage = localStorage.getItem(
 );
 
 const trailer = trailerStorage
-  ? (JSON.parse(trailerStorage) as Field)
+  ? (JSON.parse(trailerStorage) as FieldConstructor)
   : DEFAULT_TRAILER;
 
 export default class Licenses {
   isVisible: boolean = $state(isVisible);
   title: string = $state(title);
 
-  moped: Field = $state(moped);
-  motorcycle: Field = $state(motorcycle);
-  car: Field = $state(car);
-  heavyTruck: Field = $state(heavyTruck);
-  passengerTransport: Field = $state(passengerTransport);
-  trailer: Field = $state(trailer);
+  moped: Field = $state(new Field(moped));
+  motorcycle: Field = $state(new Field(motorcycle));
+  car: Field = $state(new Field(car));
+  heavyTruck: Field = $state(new Field(heavyTruck));
+  passengerTransport: Field = $state(new Field(passengerTransport));
+  trailer: Field = $state(new Field(trailer));
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;

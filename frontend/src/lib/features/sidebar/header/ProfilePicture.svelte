@@ -1,8 +1,7 @@
 <script lang="ts">
     import Header from "./header.svelte";
-    import download from "../../../../assets/icons/download.svg";
-    import cross from "../../../../assets/icons/cross.svg";
     import noProfilePicture from "../../../../assets/no-profile-picture.svg";
+    import Icon from "../../../components/Icon.svelte";
 
     interface Props {
         header: Header;
@@ -113,7 +112,7 @@
 
         {#if imageUrl !== null}
             <button class="delete-profile-picture" onclick={deleteImage}>
-                <img src={cross} alt="Delete profile" />
+                <Icon name="cross" />
             </button>
         {/if}
 
@@ -125,13 +124,14 @@
         />
 
         <label for="load-profile-picture">
-            <img src={download} alt="Load profile" />
+            <Icon name="import" />
         </label>
     </div>
 {/if}
 
 <style>
     .profile-picture-container {
+        align-self: center;
         position: relative;
 
         & label[for="load-profile-picture"] {
@@ -152,10 +152,6 @@
 
             &:hover {
                 background-color: var(--bg-tertiary);
-            }
-
-            & img {
-                display: block;
             }
         }
 
@@ -199,10 +195,6 @@
                 opacity: 1;
                 outline-color: var(--app-color);
             }
-
-            & img {
-                display: block;
-            }
         }
     }
 
@@ -211,6 +203,9 @@
         background-color: var(--bg-secondary);
         display: block;
         height: 150px;
+        transition:
+            background-color var(--transition),
+            border-radius var(--transition);
         width: 150px;
     }
 </style>

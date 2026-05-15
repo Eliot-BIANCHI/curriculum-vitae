@@ -87,6 +87,9 @@
             height: 30px;
             outline: 2px solid transparent;
             outline-offset: var(--offset-sm);
+            transition:
+                background-color var(--transition),
+                border-left var(--transition);
 
             &:not(:first-child) {
                 border-left: 1px solid var(--text);
@@ -97,7 +100,7 @@
             }
 
             &:focus-visible {
-                outline-color: var(--app-color);
+                outline-color: var(--text);
                 z-index: 1;
             }
 
@@ -117,14 +120,16 @@
     }
 
     .current-radius {
+        color: var(--text);
         text-align: center;
+        transition: color var(--transition);
 
         & > .number {
-            font-size: var(--font-md);
+            font-size: var(--font-lg);
         }
 
         & > .symbol {
-            font-size: var(--font-base);
+            font-size: var(--font-md);
         }
     }
 </style>

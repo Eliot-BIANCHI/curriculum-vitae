@@ -1,13 +1,13 @@
 import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import Language from "./language.svelte";
+import Language, { type LanguageConstructor } from "./language.svelte";
 
 const DEFAULT_LANGUAGE_ID = 2;
 
-const DEFAULT_LANGUAGES: Language[] = [
-  new Language({
+const DEFAULT_LANGUAGES: LanguageConstructor[] = [
+  {
     id: 1,
     value: "Anglais\nNiveau intermédiaire\nVocabulaire professionel et usuel",
-  }),
+  },
 ];
 
 const isVisibleStorage =
@@ -32,7 +32,7 @@ const languagesStorage = localStorage.getItem(
 );
 
 const languages = languagesStorage
-  ? (JSON.parse(languagesStorage) as [])
+  ? (JSON.parse(languagesStorage) as LanguageConstructor[])
   : DEFAULT_LANGUAGES;
 
 export default class Languages {
@@ -40,8 +40,8 @@ export default class Languages {
   title: string = $state(title);
 
   currentLanguageId: number = $state(currentLanguageId);
-  languages: Language[] = $state(
-    languages.map(({ id, value }) => new Language({ id, value })),
+  items: Language[] = $state(
+    languages.map((language) => new Language(language)),
   );
 
   updateIsVisible() {
@@ -61,20 +61,25 @@ export default class Languages {
   }
 
   addLanguages() {
-    this.languages.push(
+    this.items.push(
       new Language({ id: this.currentLanguageId++, value: "Langue" }),
+    );
+
+    localStorage.setItem(
+      LOCAL_STORAGE.SIDEBAR.ITEMS.LANGUAGES.CURRENT_LANGUAGE_ID,
+      this.currentLanguageId.toString(),
     );
 
     this.saveLanguagesToStorage();
   }
 
   removeLanguage(languageId: number) {
-    const index = this.languages.findIndex(
+    const index = this.items.findIndex(
       (language) => language.id === languageId,
     );
     if (index === -1) return;
 
-    this.languages.splice(index, 1);
+    this.items.splice(index, 1);
 
     this.saveLanguagesToStorage();
   }
@@ -82,7 +87,7 @@ export default class Languages {
   saveLanguagesToStorage() {
     localStorage.setItem(
       LOCAL_STORAGE.SIDEBAR.ITEMS.LANGUAGES.LANGUAGES,
-      JSON.stringify(this.languages),
+      JSON.stringify(this.items),
     );
   }
 }

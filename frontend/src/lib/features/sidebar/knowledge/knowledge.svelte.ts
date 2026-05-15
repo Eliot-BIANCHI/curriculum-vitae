@@ -1,20 +1,20 @@
 import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import Group from "./group.svelte";
+import Group, { type GroupConstructor } from "./group.svelte";
 import Skill from "./skill.svelte";
 
 const DEFAULT_GROUP_ID = 2;
 const DEFAULT_SKILL_ID = 1;
 
-const DEFAULT_SKILLS: Group[] = [
-  new Group({
+const DEFAULT_SKILLS: GroupConstructor[] = [
+  {
     id: 1,
     title: "Informatique",
     skills: [
-      new Skill({ id: 1, value: "Progammation avec Python, Java et C#" }),
-      new Skill({ id: 2, value: "Lire et créer des bases de données SQL" }),
+      { id: 1, value: "Progammation avec Python, Java et C#" },
+      { id: 2, value: "Lire et créer des bases de données SQL" },
     ],
     currentSkillId: 3,
-  }),
+  },
 ];
 
 const isVisibleStorage =
@@ -39,24 +39,14 @@ const groupsStorage = localStorage.getItem(
 );
 
 const groups = groupsStorage
-  ? (JSON.parse(groupsStorage) as Group[])
+  ? (JSON.parse(groupsStorage) as GroupConstructor[])
   : DEFAULT_SKILLS;
 
-export default class Skills {
+export default class Knowledge {
   isVisible: boolean = $state(isVisible);
   title: string = $state(title);
 
-  groups: Group[] = $state(
-    groups.map(
-      ({ id, title, skills, currentSkillId }) =>
-        new Group({
-          id,
-          title,
-          skills: skills.map(({ id, value }) => new Skill({ id, value })),
-          currentSkillId,
-        }),
-    ),
-  );
+  groups: Group[] = $state(groups.map((group) => new Group(group)));
   currentGroupId: number = $state(currentGroupId);
 
   updateIsVisible() {

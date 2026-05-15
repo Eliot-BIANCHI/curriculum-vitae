@@ -20,16 +20,18 @@
     }
 
     label {
+        color: var(--text);
         cursor: pointer;
         display: flex;
         align-items: center;
         gap: var(--gap-base);
+        font-size: var(--font-md);
         position: relative;
+        transition: color var(--transition);
 
         &::before {
             background-color: var(--red-1);
             border-radius: var(--radius-round);
-            box-sizing: border-box;
             content: "";
             height: 25px;
             outline: 2px solid transparent;
@@ -41,13 +43,14 @@
         &::after {
             background-color: var(--bg-primary);
             border-radius: var(--radius-round);
-            box-sizing: border-box;
             content: "";
             height: 17px;
             position: absolute;
             top: 4px;
             left: 5px;
-            transition: translate var(--transition);
+            transition:
+                background-color var(--transition),
+                translate var(--transition);
             width: 17px;
         }
 
@@ -71,6 +74,6 @@
     }
 
     input:focus-visible + label::before {
-        outline-color: var(--app-color);
+        outline-color: var(--text);
     }
 </style>

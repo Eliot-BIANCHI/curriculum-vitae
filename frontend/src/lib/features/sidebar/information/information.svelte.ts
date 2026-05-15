@@ -1,17 +1,17 @@
 import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import type { Field } from "../tools";
+import Field, { type FieldConstructor } from "../../field.svelte";
 
-const DEFAULT_EMAIL: Field = {
+const DEFAULT_EMAIL: FieldConstructor = {
   value: "jeannedupond@mail.com",
   active: true,
 };
 
-const DEFAULT_PHONE: Field = {
+const DEFAULT_PHONE: FieldConstructor = {
   value: "+33 6 12 34 56 78",
   active: true,
 };
 
-const DEFAULT_CITY: Field = {
+const DEFAULT_CITY: FieldConstructor = {
   value: "Paris",
   active: true,
 };
@@ -31,7 +31,7 @@ const emailStorage = localStorage.getItem(
 );
 
 const email = emailStorage
-  ? (JSON.parse(emailStorage) as Field)
+  ? (JSON.parse(emailStorage) as FieldConstructor)
   : DEFAULT_EMAIL;
 
 const phoneStorage = localStorage.getItem(
@@ -39,22 +39,24 @@ const phoneStorage = localStorage.getItem(
 );
 
 const phone = phoneStorage
-  ? (JSON.parse(phoneStorage) as Field)
+  ? (JSON.parse(phoneStorage) as FieldConstructor)
   : DEFAULT_PHONE;
 
 const cityStorage = localStorage.getItem(
   LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.CITY,
 );
 
-const city = cityStorage ? (JSON.parse(cityStorage) as Field) : DEFAULT_CITY;
+const city = cityStorage
+  ? (JSON.parse(cityStorage) as FieldConstructor)
+  : DEFAULT_CITY;
 
 export default class Information {
   isVisible: boolean = $state(isVisible);
   title: string = $state(title);
 
-  email: Field = $state(email);
-  phone: Field = $state(phone);
-  city: Field = $state(city);
+  email: Field = $state(new Field(email));
+  phone: Field = $state(new Field(phone));
+  city: Field = $state(new Field(city));
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;
