@@ -5,41 +5,39 @@
     import Licenses from "./licenses/Licenses.svelte";
     import Knowledge from "./knowledge/Knowledge.svelte";
     import Settings from "./settings/Settings.svelte";
-    import type { Sidebar } from "../utils";
-    import type AppBoard from "../app/appBoard.svelte";
+    import type Resume from "../resume/resume.svelte";
 
     interface Props {
-        sidebar: Sidebar;
-        appBoard: AppBoard;
+        resume: Resume;
     }
 
-    let { sidebar, appBoard }: Props = $props();
+    let { resume }: Props = $props();
 </script>
 
 <aside class="sidebar">
-    {#if appBoard.showSettings}
-        <Settings {sidebar} />
+    {#if resume.showSettings}
+        <Settings {resume} />
     {/if}
 
-    {#if sidebar.header.isVisible}
-        <Header header={sidebar.header} />
+    {#if resume.header.isVisible}
+        <Header header={resume.header} />
     {/if}
 
     <div class="items">
-        {#if sidebar.information.isVisible}
-            <Information information={sidebar.information} />
+        {#if resume.information.isVisible}
+            <Information information={resume.information} />
         {/if}
 
-        {#if sidebar.knowledge.isVisible}
-            <Knowledge knowledge={sidebar.knowledge} />
+        {#if resume.knowledge.isVisible}
+            <Knowledge knowledge={resume.knowledge} />
         {/if}
 
-        {#if sidebar.languages.isVisible}
-            <Languages languages={sidebar.languages} />
+        {#if resume.languages.isVisible}
+            <Languages languages={resume.languages} />
         {/if}
 
-        {#if sidebar.licenses.isVisible}
-            <Licenses licenses={sidebar.licenses} />
+        {#if resume.licenses.isVisible}
+            <Licenses licenses={resume.licenses} />
         {/if}
     </div>
 </aside>

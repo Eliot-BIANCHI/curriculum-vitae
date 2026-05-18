@@ -11,7 +11,7 @@ export interface ExperienceConstructor {
 }
 
 export default class Experience {
-  id: number = $state(-1);
+  id: number = $state(0);
   title: Title = $state(
     new Title({
       value: "",

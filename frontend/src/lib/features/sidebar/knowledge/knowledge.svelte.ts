@@ -1,11 +1,17 @@
-import LOCAL_STORAGE from "../../../storage-keys/local.json";
+import {
+  retrieveBoolean,
+  retrieveGroups,
+  retrieveInt,
+  retrieveString,
+} from "../../field.svelte";
+import type { KnowledgeKeys } from "../../utils";
 import Group, { type GroupConstructor } from "./group.svelte";
 import Skill from "./skill.svelte";
 
 const DEFAULT_GROUP_ID = 2;
 const DEFAULT_SKILL_ID = 1;
 
-const DEFAULT_SKILLS: GroupConstructor[] = [
+const DEFAULT_GROUPS: GroupConstructor[] = [
   {
     id: 1,
     title: "Informatique",
@@ -17,49 +23,39 @@ const DEFAULT_SKILLS: GroupConstructor[] = [
   },
 ];
 
-const isVisibleStorage =
-  localStorage.getItem(LOCAL_STORAGE.SIDEBAR.ITEMS.SKILLS.IS_VISIBLE) || "true";
-
-const isVisible = isVisibleStorage === "true";
-
-const title =
-  localStorage.getItem(LOCAL_STORAGE.SIDEBAR.ITEMS.SKILLS.TITLE) ||
-  "Compétences";
-
-const currentGroupIdStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.SKILLS.CURRENT_GROUP_ID,
-);
-
-const currentGroupId = currentGroupIdStorage
-  ? parseInt(currentGroupIdStorage)
-  : DEFAULT_GROUP_ID;
-
-const groupsStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.SKILLS.GROUPS,
-);
-
-const groups = groupsStorage
-  ? (JSON.parse(groupsStorage) as GroupConstructor[])
-  : DEFAULT_SKILLS;
-
 export default class Knowledge {
-  isVisible: boolean = $state(isVisible);
-  title: string = $state(title);
+  isVisible: boolean = $state(false);
+  title: string = $state("");
 
-  groups: Group[] = $state(groups.map((group) => new Group(group)));
-  currentGroupId: number = $state(currentGroupId);
+  currentGroupId: number = $state(0);
+  groups: Group[] = $state([]);
+
+  keys: KnowledgeKeys = $state({
+    isVisible: "",
+    title: "",
+    groups: "",
+    currentGroupId: "",
+  });
+
+  load(keys: KnowledgeKeys) {
+    this.isVisible = retrieveBoolean(keys.isVisible, "true");
+
+    this.title = retrieveString(keys.title, "Compétences");
+
+    this.currentGroupId = retrieveInt(keys.currentGroupId, DEFAULT_GROUP_ID);
+    this.groups = retrieveGroups(keys.groups, DEFAULT_GROUPS);
+
+    this.keys = keys;
+  }
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;
 
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.SKILLS.IS_VISIBLE,
-      this.isVisible.toString(),
-    );
+    localStorage.setItem(this.keys.isVisible, this.isVisible.toString());
   }
 
   saveTitleToStorage() {
-    localStorage.setItem(LOCAL_STORAGE.SIDEBAR.ITEMS.SKILLS.TITLE, this.title);
+    localStorage.setItem(this.keys.title, this.title);
   }
 
   addGroup() {
@@ -75,7 +71,7 @@ export default class Knowledge {
     this.currentGroupId++;
 
     localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.SKILLS.CURRENT_GROUP_ID,
+      this.keys.currentGroupId,
       this.currentGroupId.toString(),
     );
 
@@ -115,9 +111,6 @@ export default class Knowledge {
   }
 
   saveGroupsToStorage() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.SKILLS.GROUPS,
-      JSON.stringify(this.groups),
-    );
+    localStorage.setItem(this.keys.groups, JSON.stringify(this.groups));
   }
 }

@@ -10,7 +10,7 @@ export interface TrainingConstructor {
 }
 
 export default class Training {
-  id: number = $state(-1);
+  id: number = $state(0);
   title: Title = $state(
     new Title({
       value: "",

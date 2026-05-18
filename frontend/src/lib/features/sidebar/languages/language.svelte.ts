@@ -4,7 +4,7 @@ export interface LanguageConstructor {
 }
 
 export default class Language {
-  id: number = $state(-1);
+  id: number = $state(0);
   value: string = $state("");
 
   constructor({ id, value }: LanguageConstructor) {

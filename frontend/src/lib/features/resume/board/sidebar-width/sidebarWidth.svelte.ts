@@ -1,22 +1,25 @@
-import LOCAL_STORAGE from "../../../storage-keys/local.json";
-
 export const MIN_WIDTH = 20;
 export const MAX_WIDTH = 40;
-
-const sidebarWidthStorage = localStorage.getItem(
-  LOCAL_STORAGE.APP_BOARD.SIDEBAR_WIDTH,
-);
 
 const rootWidth = window
   .getComputedStyle(document.documentElement)
   .getPropertyValue("--sidebar-width");
 
 export default class SidebarWidth {
-  current: number = $state(
-    sidebarWidthStorage !== null
-      ? parseInt(sidebarWidthStorage)
-      : parseInt(rootWidth.slice(0, 2)),
-  );
+  current: number = $state(0);
+
+  key: string = $state("");
+
+  load(key: string) {
+    const current = localStorage.getItem(key);
+
+    this.current =
+      current !== null ? parseInt(current) : parseInt(rootWidth.slice(0, 2));
+
+    this.setThemeAttribute();
+
+    this.key = key;
+  }
 
   decreaseWidth() {
     if (this.current === MIN_WIDTH) return;
@@ -31,14 +34,15 @@ export default class SidebarWidth {
   }
 
   changeWidth() {
+    localStorage.setItem(this.key, this.current.toString());
+
+    this.setThemeAttribute();
+  }
+
+  setThemeAttribute() {
     document.documentElement.style.setProperty(
       "--sidebar-width",
       `${this.current}%`,
-    );
-
-    localStorage.setItem(
-      LOCAL_STORAGE.APP_BOARD.SIDEBAR_WIDTH,
-      this.current.toString(),
     );
   }
 }

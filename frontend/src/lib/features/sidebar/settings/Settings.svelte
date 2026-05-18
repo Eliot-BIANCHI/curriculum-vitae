@@ -4,25 +4,25 @@
     import SkillsSettings from "./SkillsSettings.svelte";
     import LanguagesSettings from "./LanguagesSettings.svelte";
     import LicensesSettings from "./LicensesSettings.svelte";
-    import type { Sidebar } from "../../utils";
+    import type Resume from "../../resume/resume.svelte";
 
     interface Props {
-        sidebar: Sidebar;
+        resume: Resume;
     }
 
-    let { sidebar }: Props = $props();
+    let { resume }: Props = $props();
 </script>
 
 <div class="sidebar-settings">
-    <HeaderSettings header={sidebar.header} />
+    <HeaderSettings header={resume.header} />
 
-    <InformationSettings information={sidebar.information} />
+    <InformationSettings information={resume.information} />
 
-    <SkillsSettings knowledge={sidebar.knowledge} />
+    <SkillsSettings knowledge={resume.knowledge} />
 
-    <LanguagesSettings languages={sidebar.languages} />
+    <LanguagesSettings languages={resume.languages} />
 
-    <LicensesSettings licenses={sidebar.licenses} />
+    <LicensesSettings licenses={resume.licenses} />
 </div>
 
 <style>

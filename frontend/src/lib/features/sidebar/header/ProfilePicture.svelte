@@ -1,7 +1,10 @@
 <script lang="ts">
-    import Header from "./header.svelte";
     import noProfilePicture from "../../../../assets/no-profile-picture.svg";
     import Icon from "../../../components/Icon.svelte";
+    import type Header from "./header.svelte";
+    import { onMount, onDestroy } from "svelte";
+
+    let imageUrl: string | null = $state(null);
 
     interface Props {
         header: Header;
@@ -9,13 +12,11 @@
 
     let { header }: Props = $props();
 
-    let imageUrl: string | null = $state(null);
-
-    let db: IDBDatabase;
-
     const DB_NAME = "profilePicturesDB";
     const STORE_NAME = "profilePictures";
     const IMAGE_KEY = "saved-profile-pictures";
+
+    const dbPromise = openDB();
 
     function openDB(): Promise<IDBDatabase> {
         return new Promise((resolve, reject) => {
@@ -23,6 +24,7 @@
 
             request.onupgradeneeded = () => {
                 const db = request.result;
+
                 if (!db.objectStoreNames.contains(STORE_NAME)) {
                     db.createObjectStore(STORE_NAME);
                 }
@@ -33,24 +35,27 @@
         });
     }
 
-    function saveImage(file: Blob): Promise<void> {
+    async function saveImage(file: Blob): Promise<void> {
+        const db = await dbPromise;
+
         return new Promise((resolve, reject) => {
             const tx = db.transaction(STORE_NAME, "readwrite");
-            const store = tx.objectStore(STORE_NAME);
 
-            store.put(file, IMAGE_KEY);
+            tx.objectStore(STORE_NAME).put(file, IMAGE_KEY);
 
             tx.oncomplete = () => resolve();
             tx.onerror = () => reject(tx.error);
         });
     }
 
-    function loadImage(): Promise<Blob | null> {
-        return new Promise((resolve, reject) => {
-            const tx = db.transaction(STORE_NAME, "readonly");
-            const store = tx.objectStore(STORE_NAME);
+    async function loadImage(): Promise<Blob | null> {
+        const db = await dbPromise;
 
-            const request = store.get(IMAGE_KEY);
+        return new Promise((resolve, reject) => {
+            const request = db
+                .transaction(STORE_NAME, "readonly")
+                .objectStore(STORE_NAME)
+                .get(IMAGE_KEY);
 
             request.onsuccess = () => resolve(request.result ?? null);
             request.onerror = () => reject(request.error);
@@ -58,47 +63,59 @@
     }
 
     async function loadFile(event: Event): Promise<void> {
-        const input = event.target as HTMLInputElement | null;
-        if (input === null) return;
+        const input = event.target as HTMLInputElement;
 
-        const files = input.files;
-        if (files === null) return;
+        const file = input.files?.[0];
 
-        const file = files[0];
+        if (!file || !file.type.startsWith("image/")) {
+            return;
+        }
 
         if (imageUrl) {
             URL.revokeObjectURL(imageUrl);
-            imageUrl = null;
         }
 
-        if (file && file.type.startsWith("image/")) {
-            imageUrl = URL.createObjectURL(file);
-            await saveImage(file);
-        }
+        imageUrl = URL.createObjectURL(file);
+
+        await saveImage(file);
     }
 
-    function deleteImage(): Promise<void> {
-        return new Promise((resolve, reject) => {
-            const tx = db.transaction(STORE_NAME, "readwrite");
-            const store = tx.objectStore(STORE_NAME);
+    async function deleteImage(): Promise<void> {
+        const db = await dbPromise;
 
-            store.delete(IMAGE_KEY);
+        await new Promise<void>((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+
+            tx.objectStore(STORE_NAME).delete(IMAGE_KEY);
 
             tx.oncomplete = () => resolve();
             tx.onerror = () => reject(tx.error);
-
-            imageUrl = null;
         });
+
+        if (imageUrl) {
+            URL.revokeObjectURL(imageUrl);
+        }
+
+        imageUrl = null;
     }
 
-    (async () => {
-        db = await openDB();
+    onMount(async () => {
+        try {
+            const saved = await loadImage();
 
-        const saved = await loadImage();
-        if (saved) {
-            imageUrl = URL.createObjectURL(saved);
+            if (saved) {
+                imageUrl = URL.createObjectURL(saved);
+            }
+        } catch (error) {
+            console.error(error);
         }
-    })();
+    });
+
+    onDestroy(() => {
+        if (imageUrl) {
+            URL.revokeObjectURL(imageUrl);
+        }
+    });
 </script>
 
 {#if header.profilePicture.active}

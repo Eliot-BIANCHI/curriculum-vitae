@@ -1,5 +1,11 @@
-import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import Field, { type FieldConstructor } from "../../field.svelte";
+import Field, {
+  DEFAULT_FIELD,
+  retrieveBoolean,
+  retrieveField,
+  retrieveString,
+  type FieldConstructor,
+} from "../../field.svelte";
+import type { LicensesKeys } from "../../utils";
 
 const DEFAULT_MOPED: FieldConstructor = {
   value: "Permis cyclomoteur - AM",
@@ -31,129 +37,82 @@ const DEFAULT_TRAILER: FieldConstructor = {
   active: false,
 };
 
-const isVisibleStorage =
-  localStorage.getItem(LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.IS_VISIBLE) ||
-  "true";
-
-const isVisible = isVisibleStorage === "true";
-
-const title =
-  localStorage.getItem(LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.TITLE) || "Permis";
-
-const mopedStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.MOPED,
-);
-
-const moped = mopedStorage
-  ? (JSON.parse(mopedStorage) as FieldConstructor)
-  : DEFAULT_MOPED;
-
-const motorcycleStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.MOTORCYCLE,
-);
-
-const motorcycle = motorcycleStorage
-  ? (JSON.parse(motorcycleStorage) as FieldConstructor)
-  : DEFAULT_MOTORCYCLE;
-
-const carStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.CAR,
-);
-
-const car = carStorage
-  ? (JSON.parse(carStorage) as FieldConstructor)
-  : DEFAULT_CAR;
-
-const heavyTruckStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.HEAVY_TRUCK,
-);
-
-const heavyTruck = heavyTruckStorage
-  ? (JSON.parse(heavyTruckStorage) as FieldConstructor)
-  : DEFAULT_HEAVY_TRUCK;
-
-const passengerTransportStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.PASSENGER_TRANSPORT,
-);
-
-const passengerTransport = passengerTransportStorage
-  ? (JSON.parse(passengerTransportStorage) as FieldConstructor)
-  : DEFAULT_PASSENGER_TRANSPORT;
-
-const trailerStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.TRAILER,
-);
-
-const trailer = trailerStorage
-  ? (JSON.parse(trailerStorage) as FieldConstructor)
-  : DEFAULT_TRAILER;
-
 export default class Licenses {
-  isVisible: boolean = $state(isVisible);
-  title: string = $state(title);
+  isVisible: boolean = $state(false);
+  title: string = $state("");
 
-  moped: Field = $state(new Field(moped));
-  motorcycle: Field = $state(new Field(motorcycle));
-  car: Field = $state(new Field(car));
-  heavyTruck: Field = $state(new Field(heavyTruck));
-  passengerTransport: Field = $state(new Field(passengerTransport));
-  trailer: Field = $state(new Field(trailer));
+  moped: Field = $state(DEFAULT_FIELD);
+  motorcycle: Field = $state(DEFAULT_FIELD);
+  car: Field = $state(DEFAULT_FIELD);
+  heavyTruck: Field = $state(DEFAULT_FIELD);
+  passengerTransport: Field = $state(DEFAULT_FIELD);
+  trailer: Field = $state(DEFAULT_FIELD);
+
+  keys: LicensesKeys = $state({
+    isVisible: "",
+    title: "",
+    moped: "",
+    motorcycle: "",
+    car: "",
+    heavyTruck: "",
+    passengerTransport: "",
+    trailer: "",
+  });
+
+  load(keys: LicensesKeys) {
+    this.isVisible = retrieveBoolean(keys.isVisible, "true");
+
+    this.title = retrieveString(keys.title, "Informations");
+
+    this.moped = retrieveField(keys.moped, DEFAULT_MOPED);
+    this.motorcycle = retrieveField(keys.motorcycle, DEFAULT_MOTORCYCLE);
+
+    this.car = retrieveField(keys.car, DEFAULT_CAR);
+    this.heavyTruck = retrieveField(keys.heavyTruck, DEFAULT_HEAVY_TRUCK);
+
+    this.passengerTransport = retrieveField(
+      keys.passengerTransport,
+      DEFAULT_PASSENGER_TRANSPORT,
+    );
+    this.trailer = retrieveField(keys.trailer, DEFAULT_TRAILER);
+
+    this.keys = keys;
+  }
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;
 
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.IS_VISIBLE,
-      this.isVisible.toString(),
-    );
+    localStorage.setItem(this.keys.isVisible, this.isVisible.toString());
   }
 
   saveTitleToStorage() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.TITLE,
-      this.title,
-    );
+    localStorage.setItem(this.keys.title, this.title);
   }
 
   updateMopedLicense() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.MOPED,
-      JSON.stringify(this.moped),
-    );
+    localStorage.setItem(this.keys.moped, JSON.stringify(this.moped));
   }
 
   updateMotorcycleLicense() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.MOTORCYCLE,
-      JSON.stringify(this.motorcycle),
-    );
+    localStorage.setItem(this.keys.motorcycle, JSON.stringify(this.motorcycle));
   }
 
   updateCarLicense() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.CAR,
-      JSON.stringify(this.car),
-    );
+    localStorage.setItem(this.keys.car, JSON.stringify(this.car));
   }
 
   updateHeavyTruckLicense() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.HEAVY_TRUCK,
-      JSON.stringify(this.heavyTruck),
-    );
+    localStorage.setItem(this.keys.heavyTruck, JSON.stringify(this.heavyTruck));
   }
 
   updatePassengerTransportLicense() {
     localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.PASSENGER_TRANSPORT,
+      this.keys.passengerTransport,
       JSON.stringify(this.passengerTransport),
     );
   }
 
   updateTrailerLicense() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LICENSES.TRAILER,
-      JSON.stringify(this.trailer),
-    );
+    localStorage.setItem(this.keys.trailer, JSON.stringify(this.trailer));
   }
 }

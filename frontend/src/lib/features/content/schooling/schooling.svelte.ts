@@ -1,5 +1,10 @@
-import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import Field from "../../field.svelte";
+import Field, {
+  retrieveBoolean,
+  retrieveInt,
+  retrieveString,
+  retrieveTrainings,
+} from "../../field.svelte";
+import type { SchoolingKeys } from "../../utils";
 import Title from "../context/title.svelte";
 import Training, { type TrainingConstructor } from "./training.svelte";
 
@@ -24,64 +29,55 @@ const DEFAULT_TRAININGS: TrainingConstructor[] = [
   },
 ];
 
-const isVisibleStorage =
-  localStorage.getItem(LOCAL_STORAGE.CONTENT.SCHOOLING.IS_VISIBLE) || "true";
-
-const isVisible = isVisibleStorage === "true";
-
-const title =
-  localStorage.getItem(LOCAL_STORAGE.CONTENT.SCHOOLING.TITLE) || "FORMATION";
-
-const currentTrainingIdStorage = localStorage.getItem(
-  LOCAL_STORAGE.CONTENT.SCHOOLING.CURRENT_TRAINING_ID,
-);
-
-const currentTrainingId = currentTrainingIdStorage
-  ? parseInt(currentTrainingIdStorage)
-  : DEFAULT_TRAINING_ID;
-
-const trainingsStorage = localStorage.getItem(
-  LOCAL_STORAGE.CONTENT.SCHOOLING.TRAININGS,
-);
-
-const trainings = trainingsStorage
-  ? (JSON.parse(trainingsStorage) as TrainingConstructor[])
-  : DEFAULT_TRAININGS;
-
-const arePeriodsAboveTrainingsStorage =
-  localStorage.getItem(
-    LOCAL_STORAGE.CONTENT.SCHOOLING.ARE_PERIODS_ABOVE_TRAININGS,
-  ) || "false";
-
-const arePeriodsAboveTrainings = arePeriodsAboveTrainingsStorage === "true";
-
 export default class Schooling {
-  isVisible: boolean = $state(isVisible);
-  title: string = $state(title);
+  isVisible: boolean = $state(false);
+  title: string = $state("");
 
-  currentTrainingId: number = $state(currentTrainingId);
-  trainings: Training[] = $state(
-    trainings.map((training) => new Training(training)),
-  );
+  currentTrainingId: number = $state(0);
+  trainings: Training[] = $state([]);
 
-  arePeriodsAboveTrainings: boolean = $state(arePeriodsAboveTrainings);
+  arePeriodsAboveTrainings: boolean = $state(false);
+
+  keys: SchoolingKeys = $state({
+    isVisible: "",
+    title: "",
+    currentTrainingId: "",
+    trainings: "",
+    arePeriodsAboveTrainings: "",
+  });
+
+  load(keys: SchoolingKeys) {
+    this.isVisible = retrieveBoolean(keys.isVisible, "true");
+    this.title = retrieveString(keys.title, "FORMATION");
+
+    this.currentTrainingId = retrieveInt(
+      keys.currentTrainingId,
+      DEFAULT_TRAINING_ID,
+    );
+
+    this.trainings = retrieveTrainings(keys.trainings, DEFAULT_TRAININGS);
+
+    this.arePeriodsAboveTrainings = retrieveBoolean(
+      keys.arePeriodsAboveTrainings,
+      "false",
+    );
+
+    this.keys = keys;
+  }
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;
 
-    localStorage.setItem(
-      LOCAL_STORAGE.CONTENT.SCHOOLING.IS_VISIBLE,
-      this.isVisible.toString(),
-    );
+    localStorage.setItem(this.keys.isVisible, this.isVisible.toString());
   }
 
   saveTitleToStorage() {
-    localStorage.setItem(LOCAL_STORAGE.CONTENT.SCHOOLING.TITLE, this.title);
+    localStorage.setItem(this.keys.title, this.title);
   }
 
   updateArePeriodsAboveTrainings() {
     localStorage.setItem(
-      LOCAL_STORAGE.CONTENT.SCHOOLING.ARE_PERIODS_ABOVE_TRAININGS,
+      this.keys.arePeriodsAboveTrainings,
       this.arePeriodsAboveTrainings.toString(),
     );
   }
@@ -103,7 +99,7 @@ export default class Schooling {
     );
 
     localStorage.setItem(
-      LOCAL_STORAGE.CONTENT.SCHOOLING.CURRENT_TRAINING_ID,
+      this.keys.currentTrainingId,
       this.currentTrainingId.toString(),
     );
 
@@ -122,9 +118,6 @@ export default class Schooling {
   }
 
   saveTrainingsToStorage() {
-    localStorage.setItem(
-      LOCAL_STORAGE.CONTENT.SCHOOLING.TRAININGS,
-      JSON.stringify(this.trainings),
-    );
+    localStorage.setItem(this.keys.trainings, JSON.stringify(this.trainings));
   }
 }

@@ -3,32 +3,30 @@
     import Schooling from "./schooling/Schooling.svelte";
     import Career from "./career/Career.svelte";
     import Settings from "./settings/Settings.svelte";
-    import type { Content } from "../utils";
-    import type AppBoard from "../app/appBoard.svelte";
+    import type Resume from "../resume/resume.svelte";
 
     interface Props {
-        content: Content;
-        appBoard: AppBoard;
+        resume: Resume;
     }
 
-    let { content, appBoard }: Props = $props();
+    let { resume }: Props = $props();
 </script>
 
 <main class="content">
-    {#if appBoard.showSettings}
-        <Settings {content} />
+    {#if resume.showSettings}
+        <Settings {resume} />
     {/if}
 
-    {#if content.heading.isVisible}
-        <Heading heading={content.heading} />
+    {#if resume.heading.isVisible}
+        <Heading heading={resume.heading} />
     {/if}
 
-    {#if content.schooling.isVisible}
-        <Schooling schooling={content.schooling} />
+    {#if resume.schooling.isVisible}
+        <Schooling schooling={resume.schooling} />
     {/if}
 
-    {#if content.career.isVisible}
-        <Career career={content.career} />
+    {#if resume.career.isVisible}
+        <Career career={resume.career} />
     {/if}
 </main>
 

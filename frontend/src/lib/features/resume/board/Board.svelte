@@ -1,35 +1,30 @@
 <script lang="ts">
-    import Help from "./Help.svelte";
     import Theme from "./theme/Theme.svelte";
     import Color from "./color/Color.svelte";
     import SidebarWidth from "./sidebar-width/SidebarWidth.svelte";
-    import Toggle from "../../components/Toggle.svelte";
-    import Icon from "../../components/Icon.svelte";
-    import type AppBoard from "./appBoard.svelte";
-    import { onMount } from "svelte";
+    import ChangeResume from "../utils/ChangeResume.svelte";
+    import Help from "../utils/Help.svelte";
+    import Icon from "../../../components/Icon.svelte";
+    import Toggle from "../../../components/Toggle.svelte";
+
+    import Resume, { type ResumeId } from "../resume.svelte";
 
     interface Props {
-        appBoard: AppBoard;
+        resume: Resume;
     }
 
-    let { appBoard }: Props = $props();
+    let { resume }: Props = $props();
 
     function confirmReset() {
         if (confirm("Êtes-vous sûr(e) de vouloir réinitialiser le CV ?")) {
-            reset();
+            resume.reset();
         }
     }
 
-    function reset() {
-        localStorage.clear();
-        window.location.reload();
+    function changeResume(resumeId: ResumeId) {
+        resume.setId(resumeId);
+        resume.load();
     }
-
-    onMount(() => {
-        appBoard.theme.setThemeAttribute();
-        appBoard.color.setThemeAttribute();
-        appBoard.sidebarWidth.changeWidth();
-    });
 </script>
 
 <div class="app-board">
@@ -41,23 +36,25 @@
     <Toggle
         id="show-settings"
         label="Paramètres"
-        bind:checked={appBoard.showSettings}
-        onchange={() => appBoard.saveShowSettingsToStorage()}
+        bind:checked={resume.showSettings}
+        onchange={() => resume.saveShowSettingsToStorage()}
     />
 
-    {#if appBoard.showSettings}
+    {#if resume.showSettings}
         <Help />
 
-        <Theme theme={appBoard.theme} />
+        <Theme theme={resume.theme} />
 
-        <Color color={appBoard.color} />
+        <Color color={resume.color} />
 
-        <SidebarWidth sidebarWidth={appBoard.sidebarWidth} />
+        <SidebarWidth sidebarWidth={resume.sidebarWidth} />
 
         <button class="reset" onclick={confirmReset}>
             Réinitialiser
             <Icon name="reset" />
         </button>
+
+        <ChangeResume currentId={resume.id} onchange={changeResume} />
     {/if}
 </div>
 

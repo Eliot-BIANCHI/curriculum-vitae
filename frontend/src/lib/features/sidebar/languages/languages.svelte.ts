@@ -1,4 +1,10 @@
-import LOCAL_STORAGE from "../../../storage-keys/local.json";
+import {
+  retrieveBoolean,
+  retrieveInt,
+  retrieveLanguages,
+  retrieveString,
+} from "../../field.svelte";
+import type { LanguagesKeys } from "../../utils";
 import Language, { type LanguageConstructor } from "./language.svelte";
 
 const DEFAULT_LANGUAGE_ID = 2;
@@ -10,54 +16,42 @@ const DEFAULT_LANGUAGES: LanguageConstructor[] = [
   },
 ];
 
-const isVisibleStorage =
-  localStorage.getItem(LOCAL_STORAGE.SIDEBAR.ITEMS.LANGUAGES.IS_VISIBLE) ||
-  "true";
-
-const isVisible = isVisibleStorage === "true";
-
-const title =
-  localStorage.getItem(LOCAL_STORAGE.SIDEBAR.ITEMS.LANGUAGES.TITLE) || "Langue";
-
-const currentLanguageIdStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.LANGUAGES.CURRENT_LANGUAGE_ID,
-);
-
-const currentLanguageId = currentLanguageIdStorage
-  ? parseInt(currentLanguageIdStorage)
-  : DEFAULT_LANGUAGE_ID;
-
-const languagesStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.LANGUAGES.LANGUAGES,
-);
-
-const languages = languagesStorage
-  ? (JSON.parse(languagesStorage) as LanguageConstructor[])
-  : DEFAULT_LANGUAGES;
-
 export default class Languages {
-  isVisible: boolean = $state(isVisible);
-  title: string = $state(title);
+  isVisible: boolean = $state(false);
+  title: string = $state("");
 
-  currentLanguageId: number = $state(currentLanguageId);
-  items: Language[] = $state(
-    languages.map((language) => new Language(language)),
-  );
+  currentLanguageId: number = $state(0);
+  items: Language[] = $state([]);
+
+  keys: LanguagesKeys = $state({
+    isVisible: "",
+    title: "",
+    currentLanguageId: "",
+    items: "",
+  });
+
+  load(keys: LanguagesKeys) {
+    this.isVisible = retrieveBoolean(keys.isVisible, "true");
+
+    this.title = retrieveString(keys.title, "Langue");
+
+    this.currentLanguageId = retrieveInt(
+      keys.currentLanguageId,
+      DEFAULT_LANGUAGE_ID,
+    );
+    this.items = retrieveLanguages(keys.items, DEFAULT_LANGUAGES);
+
+    this.keys = keys;
+  }
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;
 
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LANGUAGES.IS_VISIBLE,
-      this.isVisible.toString(),
-    );
+    localStorage.setItem(this.keys.isVisible, this.isVisible.toString());
   }
 
   saveTitleToStorage() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LANGUAGES.TITLE,
-      this.title,
-    );
+    localStorage.setItem(this.keys.title, this.title);
   }
 
   addLanguages() {
@@ -66,7 +60,7 @@ export default class Languages {
     );
 
     localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LANGUAGES.CURRENT_LANGUAGE_ID,
+      this.keys.currentLanguageId,
       this.currentLanguageId.toString(),
     );
 
@@ -85,9 +79,6 @@ export default class Languages {
   }
 
   saveLanguagesToStorage() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.LANGUAGES.LANGUAGES,
-      JSON.stringify(this.items),
-    );
+    localStorage.setItem(this.keys.items, JSON.stringify(this.items));
   }
 }

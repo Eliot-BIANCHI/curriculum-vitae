@@ -2,21 +2,21 @@
     import HeadingSettings from "./HeadingSettings.svelte";
     import SchoolingSettings from "./SchoolingSettings.svelte";
     import CareerSettings from "./CareerSettings.svelte";
-    import type { Content } from "../../utils";
+    import type Resume from "../../resume/resume.svelte";
 
     interface Props {
-        content: Content;
+        resume: Resume;
     }
 
-    let { content }: Props = $props();
+    let { resume }: Props = $props();
 </script>
 
 <div class="content-settings">
-    <HeadingSettings heading={content.heading} />
+    <HeadingSettings heading={resume.heading} />
 
-    <SchoolingSettings schooling={content.schooling} />
+    <SchoolingSettings schooling={resume.schooling} />
 
-    <CareerSettings career={content.career} />
+    <CareerSettings career={resume.career} />
 </div>
 
 <style>

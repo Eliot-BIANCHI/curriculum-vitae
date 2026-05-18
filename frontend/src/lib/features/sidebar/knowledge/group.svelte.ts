@@ -8,10 +8,10 @@ export interface GroupConstructor {
 }
 
 export default class Group {
-  id: number = $state(-1);
+  id: number = $state(0);
   title: string = $state("");
   skills: Skill[] = $state([]);
-  currentSkillId: number = $state(-1);
+  currentSkillId: number = $state(0);
 
   constructor({ id, title, skills, currentSkillId }: GroupConstructor) {
     this.id = id;

@@ -1,5 +1,11 @@
-import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import Field, { type FieldConstructor } from "../../field.svelte";
+import Field, {
+  DEFAULT_FIELD,
+  retrieveBoolean,
+  retrieveField,
+  retrieveString,
+  type FieldConstructor,
+} from "../../field.svelte";
+import type { HeadingKeys } from "../../utils";
 
 const DEFAULT_MAIN_HEADING = "Recherche un emploi en CDD";
 
@@ -9,45 +15,38 @@ const DEFAULT_SUB_HEADING: FieldConstructor = {
   active: true,
 };
 
-const isVisibleStorage =
-  localStorage.getItem(LOCAL_STORAGE.CONTENT.HEADING.IS_VISIBLE) || "true";
-
-const isVisible = isVisibleStorage === "true";
-
-const title =
-  localStorage.getItem(LOCAL_STORAGE.CONTENT.HEADING.TITLE) ??
-  DEFAULT_MAIN_HEADING;
-
-const subTitleStorage = localStorage.getItem(
-  LOCAL_STORAGE.CONTENT.HEADING.SUB_TITLE,
-);
-
-const subTitle = subTitleStorage
-  ? (JSON.parse(subTitleStorage) as FieldConstructor)
-  : DEFAULT_SUB_HEADING;
-
 export default class Heading {
-  isVisible: boolean = $state(isVisible);
-  title: string = $state(title);
-  subTitle: Field = $state(new Field(subTitle));
+  isVisible: boolean = $state(false);
+
+  title: string = $state("");
+  subTitle: Field = $state(DEFAULT_FIELD);
+
+  keys: HeadingKeys = $state({
+    isVisible: "",
+    title: "",
+    subTitle: "",
+  });
+
+  load(keys: HeadingKeys) {
+    this.isVisible = retrieveBoolean(keys.isVisible, "true");
+    this.title = retrieveString(keys.title, DEFAULT_MAIN_HEADING);
+
+    this.subTitle = retrieveField(keys.subTitle, DEFAULT_SUB_HEADING);
+
+    this.keys = keys;
+  }
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;
 
-    localStorage.setItem(
-      LOCAL_STORAGE.CONTENT.HEADING.IS_VISIBLE,
-      this.isVisible.toString(),
-    );
+    localStorage.setItem(this.keys.isVisible, this.isVisible.toString());
   }
 
   updateTitle() {
-    localStorage.setItem(LOCAL_STORAGE.CONTENT.HEADING.TITLE, this.title);
+    localStorage.setItem(this.keys.title, this.title);
   }
 
   updateSubTitle() {
-    localStorage.setItem(
-      LOCAL_STORAGE.CONTENT.HEADING.SUB_TITLE,
-      JSON.stringify(this.subTitle),
-    );
+    localStorage.setItem(this.keys.subTitle, JSON.stringify(this.subTitle));
   }
 }

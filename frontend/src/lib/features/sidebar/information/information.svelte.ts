@@ -1,5 +1,11 @@
-import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import Field, { type FieldConstructor } from "../../field.svelte";
+import Field, {
+  DEFAULT_FIELD,
+  retrieveBoolean,
+  retrieveField,
+  retrieveString,
+  type FieldConstructor,
+} from "../../field.svelte";
+import type { InformationKeys } from "../../utils";
 
 const DEFAULT_EMAIL: FieldConstructor = {
   value: "jeannedupond@mail.com",
@@ -16,82 +22,53 @@ const DEFAULT_CITY: FieldConstructor = {
   active: true,
 };
 
-const isVisibleStorage =
-  localStorage.getItem(LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.IS_VISIBLE) ||
-  "true";
-
-const isVisible = isVisibleStorage === "true";
-
-const title =
-  localStorage.getItem(LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.TITLE) ||
-  "Informations";
-
-const emailStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.EMAIL,
-);
-
-const email = emailStorage
-  ? (JSON.parse(emailStorage) as FieldConstructor)
-  : DEFAULT_EMAIL;
-
-const phoneStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.PHONE,
-);
-
-const phone = phoneStorage
-  ? (JSON.parse(phoneStorage) as FieldConstructor)
-  : DEFAULT_PHONE;
-
-const cityStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.CITY,
-);
-
-const city = cityStorage
-  ? (JSON.parse(cityStorage) as FieldConstructor)
-  : DEFAULT_CITY;
-
 export default class Information {
-  isVisible: boolean = $state(isVisible);
-  title: string = $state(title);
+  isVisible: boolean = $state(false);
+  title: string = $state("");
 
-  email: Field = $state(new Field(email));
-  phone: Field = $state(new Field(phone));
-  city: Field = $state(new Field(city));
+  email: Field = $state(DEFAULT_FIELD);
+  phone: Field = $state(DEFAULT_FIELD);
+  city: Field = $state(DEFAULT_FIELD);
+
+  keys: InformationKeys = $state({
+    isVisible: "",
+    title: "",
+    email: "",
+    phone: "",
+    city: "",
+  });
+
+  load(keys: InformationKeys) {
+    this.isVisible = retrieveBoolean(keys.isVisible, "true");
+
+    this.title = retrieveString(keys.title, "Informations");
+
+    this.email = retrieveField(keys.email, DEFAULT_EMAIL);
+    this.phone = retrieveField(keys.phone, DEFAULT_PHONE);
+    this.city = retrieveField(keys.city, DEFAULT_CITY);
+
+    this.keys = keys;
+  }
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;
 
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.IS_VISIBLE,
-      this.isVisible.toString(),
-    );
+    localStorage.setItem(this.keys.isVisible, this.isVisible.toString());
   }
 
   saveTitleToStorage() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.TITLE,
-      this.title,
-    );
+    localStorage.setItem(this.keys.title, this.title);
   }
 
   updateEmail() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.EMAIL,
-      JSON.stringify(this.email),
-    );
+    localStorage.setItem(this.keys.email, JSON.stringify(this.email));
   }
 
   updatePhone() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.PHONE,
-      JSON.stringify(this.phone),
-    );
+    localStorage.setItem(this.keys.phone, JSON.stringify(this.phone));
   }
 
   updateCity() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.ITEMS.INFORMATION.CITY,
-      JSON.stringify(this.city),
-    );
+    localStorage.setItem(this.keys.city, JSON.stringify(this.city));
   }
 }

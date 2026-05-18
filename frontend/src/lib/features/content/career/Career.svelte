@@ -22,7 +22,7 @@
     <ContentItem
         id="career-title"
         bind:value={career.title}
-        onblur={() => career.saveTitleToStorage()}
+        onblur={() => career.updateTitle()}
     />
 
     <UtilButton

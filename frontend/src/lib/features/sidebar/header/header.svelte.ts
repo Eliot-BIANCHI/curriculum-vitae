@@ -1,17 +1,14 @@
-import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import Field, { type FieldConstructor } from "../../field.svelte";
-
-interface ProfilePicture {
-  radius: number;
-  active: boolean;
-}
-
-const PROFILE_PICTURE_DEFAULT_RADIUS = 10;
-
-const DEFAULT_PROFILE_PICTURE: ProfilePicture = {
-  radius: PROFILE_PICTURE_DEFAULT_RADIUS,
-  active: true,
-};
+import Field, {
+  DEFAULT_FIELD,
+  DEFAULT_PROFILE_PICTURE,
+  ProfilePicture,
+  retrieveBoolean,
+  retrieveField,
+  retrieveProfilePicture,
+  type FieldConstructor,
+  type ProfilePictureConstructor,
+} from "../../field.svelte";
+import type { HeaderKeys } from "../../utils";
 
 const DEFAULT_FULL_NAME: FieldConstructor = {
   value: "Jeanne DUPOND",
@@ -23,67 +20,53 @@ const DEFAULT_AGE: FieldConstructor = {
   active: false,
 };
 
-const isVisibleStorage =
-  localStorage.getItem(LOCAL_STORAGE.SIDEBAR.HEADER.IS_VISIBLE) || "true";
-
-const isVisible = isVisibleStorage === "true";
-
-const profilePictureStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.HEADER.PROFILE_PICTURE,
-);
-
-const profilePicture = profilePictureStorage
-  ? (JSON.parse(profilePictureStorage) as ProfilePicture)
-  : DEFAULT_PROFILE_PICTURE;
-
-const fullNameStorage = localStorage.getItem(
-  LOCAL_STORAGE.SIDEBAR.HEADER.FULL_NAME,
-);
-
-const fullName = fullNameStorage
-  ? (JSON.parse(fullNameStorage) as FieldConstructor)
-  : DEFAULT_FULL_NAME;
-
-const ageStorage = localStorage.getItem(LOCAL_STORAGE.SIDEBAR.HEADER.AGE);
-
-const age = ageStorage
-  ? (JSON.parse(ageStorage) as FieldConstructor)
-  : DEFAULT_AGE;
-
 export default class Header {
-  isVisible: boolean = $state(isVisible);
+  isVisible: boolean = $state(false);
 
-  profilePicture: ProfilePicture = $state(profilePicture);
-  fullName: Field = $state(new Field(fullName));
-  age: Field = $state(new Field(age));
+  profilePicture: ProfilePicture = $state(DEFAULT_PROFILE_PICTURE);
+  fullName: Field = $state(DEFAULT_FIELD);
+  age: Field = $state(DEFAULT_FIELD);
+
+  keys: HeaderKeys = $state({
+    isVisible: "",
+    profilePicture: "",
+    fullName: "",
+    age: "",
+  });
+
+  load(keys: HeaderKeys) {
+    this.isVisible = retrieveBoolean(keys.isVisible, "true");
+
+    this.profilePicture = retrieveProfilePicture(keys.profilePicture, {
+      radius: DEFAULT_PROFILE_PICTURE.radius,
+      active: DEFAULT_PROFILE_PICTURE.active,
+    });
+
+    this.fullName = retrieveField(keys.fullName, DEFAULT_FULL_NAME);
+
+    this.age = retrieveField(keys.age, DEFAULT_AGE);
+
+    this.keys = keys;
+  }
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;
 
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.HEADER.IS_VISIBLE,
-      this.isVisible.toString(),
-    );
+    localStorage.setItem(this.keys.isVisible, this.isVisible.toString());
   }
 
   updateProfilePicture() {
     localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.HEADER.PROFILE_PICTURE,
+      this.keys.profilePicture,
       JSON.stringify(this.profilePicture),
     );
   }
 
   updateFullName() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.HEADER.FULL_NAME,
-      JSON.stringify(this.fullName),
-    );
+    localStorage.setItem(this.keys.fullName, JSON.stringify(this.fullName));
   }
 
   updateAge() {
-    localStorage.setItem(
-      LOCAL_STORAGE.SIDEBAR.HEADER.AGE,
-      JSON.stringify(this.age),
-    );
+    localStorage.setItem(this.keys.age, JSON.stringify(this.age));
   }
 }

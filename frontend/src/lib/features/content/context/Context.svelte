@@ -141,6 +141,7 @@
     .context {
         background-color: var(--bg-tertiary);
         border: none;
+        border-radius: var(--radius-md);
         margin: 0;
         margin-left: auto;
         transition: background var(--transition);

@@ -1,5 +1,10 @@
-import LOCAL_STORAGE from "../../../storage-keys/local.json";
-import Field from "../../field.svelte";
+import Field, {
+  retrieveBoolean,
+  retrieveExperiences,
+  retrieveInt,
+  retrieveString,
+} from "../../field.svelte";
+import type { CareerKeys } from "../../utils";
 import Title from "../context/title.svelte";
 import Experience, { type ExperienceConstructor } from "./experience.svelte";
 
@@ -28,64 +33,58 @@ const DEFAULT_EXPERIENCES: ExperienceConstructor[] = [
   },
 ];
 
-const isVisibleStorage =
-  localStorage.getItem(LOCAL_STORAGE.CONTENT.CAREER.IS_VISIBLE) || "true";
-
-const isVisible = isVisibleStorage === "true";
-
-const title =
-  localStorage.getItem(LOCAL_STORAGE.CONTENT.CAREER.TITLE) || "EXPÉRIENCES";
-
-const currentExperienceIdStorage = localStorage.getItem(
-  LOCAL_STORAGE.CONTENT.CAREER.CURRENT_EXPERIENCE_ID,
-);
-
-const currentExperienceId = currentExperienceIdStorage
-  ? parseInt(currentExperienceIdStorage)
-  : DEFAULT_EXPERIENCE_ID;
-
-const experiencesStorage = localStorage.getItem(
-  LOCAL_STORAGE.CONTENT.CAREER.EXPERIENCES,
-);
-
-const experiences = experiencesStorage
-  ? (JSON.parse(experiencesStorage) as ExperienceConstructor[])
-  : DEFAULT_EXPERIENCES;
-
-const arePeriodsAboveExperiencesStorage =
-  localStorage.getItem(
-    LOCAL_STORAGE.CONTENT.CAREER.ARE_PERIODS_ABOVE_EXPERIENCES,
-  ) || "false";
-
-const arePeriodsAboveExperiences = arePeriodsAboveExperiencesStorage === "true";
-
 export default class Career {
-  isVisible: boolean = $state(isVisible);
-  title: string = $state(title);
+  isVisible: boolean = $state(false);
+  title: string = $state("");
 
-  currentExperienceId: number = $state(currentExperienceId);
-  experiences: Experience[] = $state(
-    experiences.map((experience) => new Experience(experience)),
-  );
+  currentExperienceId: number = $state(0);
+  experiences: Experience[] = $state([]);
 
-  arePeriodsAboveExperiences: boolean = $state(arePeriodsAboveExperiences);
+  arePeriodsAboveExperiences: boolean = $state(false);
+
+  keys: CareerKeys = $state({
+    isVisible: "",
+    title: "",
+    currentExperienceId: "",
+    experiences: "",
+    arePeriodsAboveExperiences: "",
+  });
+
+  load(keys: CareerKeys) {
+    this.isVisible = retrieveBoolean(keys.isVisible, "true");
+    this.title = retrieveString(keys.title, "EXPÉRIENCES");
+
+    this.currentExperienceId = retrieveInt(
+      keys.currentExperienceId,
+      DEFAULT_EXPERIENCE_ID,
+    );
+
+    this.experiences = retrieveExperiences(
+      keys.experiences,
+      DEFAULT_EXPERIENCES,
+    );
+
+    this.arePeriodsAboveExperiences = retrieveBoolean(
+      keys.arePeriodsAboveExperiences,
+      "false",
+    );
+
+    this.keys = keys;
+  }
 
   updateIsVisible() {
     this.isVisible = !this.isVisible;
 
-    localStorage.setItem(
-      LOCAL_STORAGE.CONTENT.CAREER.IS_VISIBLE,
-      this.isVisible.toString(),
-    );
+    localStorage.setItem(this.keys.isVisible, this.isVisible.toString());
   }
 
-  saveTitleToStorage() {
-    localStorage.setItem(LOCAL_STORAGE.CONTENT.CAREER.TITLE, this.title);
+  updateTitle() {
+    localStorage.setItem(this.keys.title, this.title);
   }
 
   updateArePeriodsAboveExperiences() {
     localStorage.setItem(
-      LOCAL_STORAGE.CONTENT.CAREER.ARE_PERIODS_ABOVE_EXPERIENCES,
+      this.keys.arePeriodsAboveExperiences,
       this.arePeriodsAboveExperiences.toString(),
     );
   }
@@ -108,7 +107,7 @@ export default class Career {
     );
 
     localStorage.setItem(
-      LOCAL_STORAGE.CONTENT.CAREER.CURRENT_EXPERIENCE_ID,
+      this.keys.currentExperienceId,
       this.currentExperienceId.toString(),
     );
 
@@ -128,7 +127,7 @@ export default class Career {
 
   saveExperiencesToStorage() {
     localStorage.setItem(
-      LOCAL_STORAGE.CONTENT.CAREER.EXPERIENCES,
+      this.keys.experiences,
       JSON.stringify(this.experiences),
     );
   }

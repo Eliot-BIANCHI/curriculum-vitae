@@ -1,6 +1,6 @@
 <script lang="ts">
-    import Icon from "../../components/Icon.svelte";
-    import printSettings from "../../../assets/print-settings.svg";
+    import Icon from "../../../components/Icon.svelte";
+    import printSettings from "../../../../assets/print-settings.svg";
 
     let dialog: HTMLDialogElement;
 
